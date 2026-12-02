@@ -47,6 +47,10 @@ from .microduck_sitstand_env_cfg import (
     make_microduck_sitstand_env_cfg,
     MicroduckSitStandRlCfg,
 )
+from .microduck_crawl_env_cfg import (
+    make_microduck_crawl_env_cfg,
+    MicroduckCrawlRlCfg,
+)
 from .microduck_velocity_rollers_env_cfg import (
     make_microduck_velocity_rollers_env_cfg,
     MicroduckRollersRlCfg,
@@ -134,6 +138,16 @@ register_mjlab_task(
     env_cfg=make_microduck_sitstand_env_cfg(),
     play_env_cfg=make_microduck_sitstand_env_cfg(play=True),
     rl_cfg=MicroduckSitStandRlCfg,
+    runner_cls=MicroduckOnPolicyRunner,
+)
+
+# Crawl task — prone locomotion, owner metric (mean+max body height low,
+# velocity tracking, roll command). Owner request 2026-10-30.
+register_mjlab_task(
+    task_id="Mjlab-Crawl-Flat-MicroDuck",
+    env_cfg=make_microduck_crawl_env_cfg(),
+    play_env_cfg=make_microduck_crawl_env_cfg(play=True),
+    rl_cfg=MicroduckCrawlRlCfg,
     runner_cls=MicroduckOnPolicyRunner,
 )
 
